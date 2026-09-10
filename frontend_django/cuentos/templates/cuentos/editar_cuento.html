@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar cuento</title>
+
+    <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        📚 Biblioteca Compartida
+    </div>
+
+    <nav>
+
+        <a href="{% url 'perfil' %}">Mi perfil</a>
+
+        <a href="{% url 'inicio' %}">Inicio</a>
+
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>✏️ Editar cuento</h1>
+
+    <p>Actualiza la información de tu historia.</p>
+
+</section>
+
+<section class="destacados">
+
+    <div class="cuento" style="max-width:800px;margin:auto;">
+
+        <div class="contenido-cuento">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {{ formulario.as_p }}
+
+                <div class="hero-acciones">
+
+                    <button type="submit" class="hero-btn">
+                        💾 Guardar cambios
+                    </button>
+
+                    <a href="{% url 'perfil' %}" class="hero-btn-secundario">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <p><strong>📚 Biblioteca Compartida</strong></p>
+    <p>Editar tu historia nunca fue tan fácil.</p>
+
+</footer>
+
+</body>
+</html>

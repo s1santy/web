@@ -1,0 +1,22 @@
+
+body{
+    background:#f5f7fa;
+}
+
+.hero{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    padding:90px 20px;
+}
+
+.categoria-card{
+    border:none;
+    border-radius:18px;
+    transition:.3s;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.categoria-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}

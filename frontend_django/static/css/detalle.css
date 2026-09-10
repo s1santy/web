@@ -1,0 +1,44 @@
+body{
+    margin:0;
+    background:#07132d;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.contenedor{
+    max-width:900px;
+    margin:40px auto;
+    padding:30px;
+    background:#18243b;
+    border-radius:18px;
+}
+
+.volver{
+    color:#60a5fa;
+    text-decoration:none;
+}
+
+.portada{
+    width:100%;
+    max-height:420px;
+    object-fit:cover;
+    border-radius:14px;
+    margin:25px 0;
+}
+
+h1{
+    color:#60a5fa;
+}
+
+.info{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+.contenido{
+    font-size:18px;
+    line-height:1.8;
+}

@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar cuento</title>
+
+    <link rel="stylesheet" href="{% static 'css/publicar.css' %}">
+
+    <style>
+        body{
+            margin:0;
+            font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+            background:#081a36;
+            color:white;
+        }
+
+        .contenedor{
+            max-width:950px;
+            margin:40px auto;
+            background:#13294B;
+            border-radius:24px;
+            padding:40px;
+            box-shadow:0 20px 45px rgba(0,0,0,.35);
+        }
+
+        .encabezado{
+            text-align:center;
+            margin-bottom:35px;
+        }
+
+        .encabezado h1{
+            color:#D4AF37;
+            font-size:2.5rem;
+            margin-bottom:8px;
+        }
+
+        .encabezado p{
+            color:#B8C4D6;
+            font-size:1.05rem;
+        }
+
+        .libro{
+            display:grid;
+            grid-template-columns:260px 1fr;
+            gap:35px;
+        }
+
+        .portada-box{
+            background:#0B1F3A;
+            border:2px dashed rgba(212,175,55,.6);
+            border-radius:18px;
+            padding:18px;
+            text-align:center;
+        }
+
+        .portada-box h3{
+            color:#D4AF37;
+            margin-bottom:15px;
+        }
+
+        .preview{
+            width:100%;
+            height:300px;
+            object-fit:cover;
+            border-radius:12px;
+            display:none;
+            margin-top:12px;
+            border:2px solid rgba(255,255,255,.15);
+        }
+
+        .campos{
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .campo label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#F8F5F0;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea{
+            width:100%;
+            padding:13px 15px;
+            border-radius:10px;
+            border:1px solid rgba(255,255,255,.15);
+            background:#0B1F3A;
+            color:white;
+            font-size:15px;
+            box-sizing:border-box;
+        }
+
+        .campo textarea{
+            min-height:220px;
+            resize:vertical;
+        }
+
+        #contador{
+            text-align:right;
+            color:#B8C4D6;
+            margin:0;
+        }
+
+        button{
+            width:100%;
+            margin-top:12px;
+            padding:15px;
+            border:none;
+            border-radius:12px;
+            background:#D4AF37;
+            color:#13294B;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 10px 20px rgba(212,175,55,.35);
+        }
+
+        .volver{
+            display:inline-block;
+            margin-top:28px;
+            color:#D4AF37;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .volver:hover{
+            text-decoration:underline;
+        }
+
+        @media(max-width:768px){
+            .libro{
+                grid-template-columns:1fr;
+            }
+
+            .contenedor{
+                margin:20px;
+                padding:25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <h1>📖 Publicar un cuento</h1>
+        <p>Comparte tu historia con toda la comunidad.</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="libro">
+
+            <div class="portada-box">
+
+                <h3>Portada</h3>
+
+                {{ formulario.portada }}
+
+                <img id="preview" class="preview" alt="Vista previa de la portada">
+
+            </div>
+
+            <div class="campos">
+
+                <div class="campo">
+                    <label>Título</label>
+                    {{ formulario.titulo }}
+                </div>
+
+                <div class="campo">
+                    <label>Descripción</label>
+                    {{ formulario.descripcion }}
+                </div>
+
+                <div class="campo">
+                    <label>Categoría</label>
+                    {{ formulario.categoria }}
+                </div>
+
+                <div class="campo">
+                    <label>Contenido</label>
+                    {{ formulario.contenido }}
+                </div>
+
+                <p id="contador">Palabras: 0</p>
+
+            </div>
+
+        </div>
+
+        <button type="submit">
+            📚 Publicar cuento
+        </button>
+
+    </form>
+
+    <a href="{% url 'inicio' %}" class="volver">
+        ← Volver al inicio
+    </a>
+
+</div>
+
+<script>
+const portada=document.getElementById("id_portada");
+const preview=document.getElementById("preview");
+
+if(portada){
+    portada.addEventListener("change",function(e){
+        const archivo=e.target.files[0];
+        if(archivo){
+            preview.src=URL.createObjectURL(archivo);
+            preview.style.display="block";
+        }
+    });
+}
+
+const contenido=document.getElementById("id_contenido");
+const contador=document.getElementById("contador");
+
+if(contenido){
+    contenido.addEventListener("input",function(){
+        const texto=this.value.trim();
+        const palabras=texto ? texto.split(/\s+/).length : 0;
+        contador.textContent="Palabras: "+palabras;
+    });
+}
+</script>
+
+</body>
+</html>
