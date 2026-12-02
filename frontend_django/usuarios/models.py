@@ -8,6 +8,7 @@ class Perfil(models.Model):
         on_delete=models.CASCADE,
         related_name="perfil"
     )
+
     foto = models.ImageField(
         upload_to="perfiles/",
         blank=True,

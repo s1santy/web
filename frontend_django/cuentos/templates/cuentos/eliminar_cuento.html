@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Confirma la eliminación permanente de un cuento en Biblioteca Compartida.">
+
+    <title>Eliminar cuento | Biblioteca Compartida</title>
+
+    <link rel="stylesheet" href="{% static 'css/eliminar_cuento.css' %}">
+</head>
+<body>
+
+    <div class="eliminar-page">
+
+        <div class="card">
+
+            <div class="icono">🗑️</div>
+
+            <h1 id="titulo-eliminar">Eliminar cuento</h1>
+
+            <p>Esta acción no se puede deshacer.</p>
+
+            <div class="titulo">
+                "{{ cuento.titulo }}"
+            </div>
+
+            <p>
+                Si eliminas este cuento desaparecerá de tu perfil y de la biblioteca.
+            </p>
+
+            <p class="advertencia">
+                ⚠️ Esta acción eliminará el cuento de forma permanente.
+            </p>
+
+            <form method="post" aria-labelledby="titulo-eliminar">
+
+                {% csrf_token %}
+
+                <div class="acciones">
+
+                    <a href="{% url 'perfil' %}" class="btn btn-cancelar">
+                        Cancelar
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-eliminar"
+                        aria-label="Eliminar definitivamente el cuento">
+                        Eliminar definitivamente
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

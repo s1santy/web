@@ -1,0 +1,147 @@
+/* =========================================
+   BIBLIOTECA COMPARTIDA - ELIMINAR CUENTO
+   Archivo: static/css/eliminar_cuento.css
+========================================= */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 25% 8%, rgba(255,255,255,.08) 0 12%, transparent 13%),
+        linear-gradient(135deg,#02133b 12%,#004aad 65%,#23b4ff 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* ---------- CONTENEDOR ---------- */
+
+.eliminar-page{
+    width:100%;
+    max-width:560px;
+}
+
+/* ---------- TARJETA ---------- */
+
+.card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:38px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+/* ---------- ICONO ---------- */
+
+.icono{
+    font-size:64px;
+    margin-bottom:16px;
+}
+
+/* ---------- TEXTOS ---------- */
+
+.card h1{
+    color:white;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#dbe8ff;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+.titulo{
+    background:rgba(255,255,255,.08);
+    border-left:4px solid #FFD43B;
+    border-radius:12px;
+    padding:16px;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    margin:22px 0;
+    word-break:break-word;
+}
+
+.advertencia{
+    color:#FFD43B;
+    font-weight:bold;
+}
+
+/* ---------- BOTONES ---------- */
+
+.acciones{
+    display:flex;
+    gap:16px;
+    margin-top:28px;
+}
+
+.btn{
+    flex:1;
+    height:56px;
+    border:none;
+    border-radius:16px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btn-cancelar{
+    background:rgba(255,255,255,.15);
+    color:white;
+}
+
+.btn-cancelar:hover{
+    background:rgba(255,255,255,.25);
+}
+
+.btn-eliminar{
+    background:linear-gradient(90deg,#d62828,#ff5a5f);
+    color:white;
+}
+
+.btn-eliminar:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(214,40,40,.35);
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+button:focus-visible,
+a:focus-visible{
+    outline:3px solid #FFD43B;
+    outline-offset:3px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width:600px){
+
+    .card{
+        padding:28px;
+    }
+
+    .acciones{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+}

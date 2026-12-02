@@ -4,43 +4,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publicar cuento</title>
+    <meta name="description" content="Publica un cuento en Biblioteca Compartida y compártelo con la comunidad.">
+    <meta name="theme-color" content="#13294B">
 
-    <link rel="stylesheet" href="{% static 'css/publicar.css' %}">
+    <title>Publicar cuento | Biblioteca Compartida</title>
+
+    <link rel="stylesheet" href="{% static 'css/publicar_cuento.css' %}">
 </head>
 
 <body>
 
 <div class="contenedor">
 
-    <h1>📖 Publicar un cuento</h1>
-    <p>Comparte tu historia con toda la comunidad.</p>
+    <div class="encabezado">
+        <h1>📖 Publicar un cuento</h1>
+        <p>Comparte tu historia con toda la comunidad.</p>
+    </div>
 
-    <form method="POST" enctype="multipart/form-data">
-
+    <form method="post" enctype="multipart/form-data" autocomplete="on">
         {% csrf_token %}
 
-        <label>Título</label>
-        {{ formulario.titulo }}
+        <div class="libro">
 
-        <label>Descripción</label>
-        {{ formulario.descripcion }}
+            <div class="portada-box">
+                <h3>Portada</h3>
 
-        <label>Categoría</label>
-        {{ formulario.categoria }}
+                {{ formulario.portada }}
 
-        <label>Portada</label>
-        {{ formulario.portada }}
+                <img
+                    id="preview"
+                    class="preview"
+                    alt="Vista previa de la portada"
+                    loading="lazy">
+            </div>
 
-        <img id="preview" class="preview" style="display:none;">
+            <div class="campos">
 
-        <label>Contenido</label>
-        {{ formulario.contenido }}
+                <div class="campo">
+                    <label for="id_titulo">Título</label>
+                    {{ formulario.titulo }}
+                </div>
 
-        <p id="contador">Palabras: 0</p>
+                <div class="campo">
+                    <label for="id_descripcion">Descripción</label>
+                    {{ formulario.descripcion }}
+                </div>
 
-        <button type="submit">
-            Publicar cuento
+                <div class="campo">
+                    <label for="id_categoria">Categoría</label>
+                    {{ formulario.categoria }}
+                </div>
+
+                <div class="campo">
+                    <label for="id_contenido">Contenido</label>
+                    {{ formulario.contenido }}
+                </div>
+
+                <p id="contador">Palabras: 0</p>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-publicar">
+            📚 Publicar cuento
         </button>
 
     </form>
@@ -51,30 +78,7 @@
 
 </div>
 
-<script>
-const portada = document.getElementById("id_portada");
-const preview = document.getElementById("preview");
-
-if(portada){
-    portada.addEventListener("change", function(e){
-        const archivo = e.target.files[0];
-        if(archivo){
-            preview.src = URL.createObjectURL(archivo);
-            preview.style.display = "block";
-        }
-    });
-}
-
-const contenido = document.getElementById("id_contenido");
-const contador = document.getElementById("contador");
-
-if(contenido){
-    contenido.addEventListener("input", function(){
-        const palabras = this.value.trim().split(/\s+/).filter(Boolean).length;
-        contador.innerHTML = "Palabras: " + palabras;
-    });
-}
-</script>
+<script src="{% static 'js/publicar_cuento.js' %}" defer></script>
 
 </body>
 </html>

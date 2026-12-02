@@ -1,322 +1,323 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Biblioteca Compartida: descubre, lee y comparte cuentos de diferentes géneros con la comunidad.">
+
+    <meta name="theme-color" content="#081A36">
+
     <title>Biblioteca Compartida</title>
+
     <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+
 </head>
+
+
 <body>
 
-<!-- ================= NAVBAR ================= -->
-<header class="navbar">
-    <div class="logo">
-        📚 Biblioteca Compartida
-    </div>
 
-    <nav>
-        <a href="{% url 'inicio' %}">Inicio</a>
-        <a href="#categorias">Categorías</a>
-        <a href="#destacados">Explorar</a>
+    <!-- ==================================================
+         BARRA DE NAVEGACIÓN
+         ================================================== -->
 
-        {% if user.is_authenticated %}
-            <a href="{% url 'publicar_cuento' %}">Publicar cuento</a>
-            <a href="{% url 'perfil' %}">Mi perfil</a>
+    <header class="navbar">
 
-            <form action="{% url 'logout' %}" method="POST" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn-nav">
-                    Cerrar sesión
-                </button>
-            </form>
-        {% else %}
-            <a href="{% url 'login' %}">Iniciar sesión</a>
-            <a href="{% url 'registro' %}" class="btn-nav">
-                Registrarse
+        <div class="logo">
+            📚 Biblioteca Compartida
+        </div>
+
+
+        <nav aria-label="Navegación principal">
+
+            <!-- INICIO -->
+
+            <a href="{% url 'inicio' %}">
+                Inicio
             </a>
-        {% endif %}
-    </nav>
-</header>
 
-<!-- ================= HERO ================= -->
-<section class="hero">
 
-    <h1>Descubre historias que inspiran</h1>
+            <!-- CATEGORÍAS -->
 
-    <p>
-        Lee cuentos de diferentes géneros o comparte tus propias historias con toda la comunidad.
-    </p>
-
-    <input
-        type="text"
-        id="buscador"
-        class="buscador"
-        placeholder="🔍 Buscar por título, autor o categoría..."
-        aria-label="Buscar cuentos"
-    >
-
-    <div class="hero-acciones">
-
-        {% if user.is_authenticated %}
-            <a href="{% url 'publicar_cuento' %}" class="hero-btn">
-                ✍️ Publicar mi historia
+            <a href="{% url 'categorias' %}">
+                Categorías
             </a>
-        {% else %}
-            <a href="{% url 'registro' %}" class="hero-btn">
-                🚀 Únete gratis
+
+
+            <!-- EXPLORAR -->
+
+            <a href="{% url 'explorar' %}" class="nav-link">
+                Explorar
             </a>
-        {% endif %}
 
-        <a href="#destacados" class="hero-btn-secundario">
-            📖 Explorar cuentos
-        </a>
-
-    </div>
-
-</section>
-
-<!-- ================= CATEGORÍAS ================= -->
-<section class="categorias" id="categorias">
-
-    <h2>Explora por categorías</h2>
-
-    <div class="grid">
-
-        <div class="card categoria-btn activa" data-categoria="Todas">📚 Todas</div>
-
-        <div class="card categoria-btn" data-categoria="Terror">
-            👻 Terror
-        </div>
-
-        <div class="card categoria-btn" data-categoria="Fantasía">
-            🐉 Fantasía
-        </div>
-
-        <div class="card categoria-btn" data-categoria="Romance">
-            ❤️ Romance
-        </div>
-
-        <div class="card categoria-btn" data-categoria="Ciencia ficción">
-            🚀 Ciencia ficción
-        </div>
-
-        <div class="card categoria-btn" data-categoria="Misterio">
-            🔎 Misterio
-        </div>
-
-        <div class="card categoria-btn" data-categoria="Infantil">
-            🧒 Infantil
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ================= CUENTOS ================= -->
-<section class="destacados" id="destacados">
-
-    <!-- CORREGIDO -->
-    <div class="encabezado-destacados">
-
-        <h2>Últimos cuentos publicados</h2>
-
-        <div class="contador-cuentos">
-            <span class="contador-icono">📚</span>
-
-            <div>
-                <strong>{{ cuentos|length }}</strong> cuentos disponibles
-                <p>Historias listas para descubrir.</p>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="resultados">
-
-        <p class="contador">
-            Resultados encontrados:
-            <strong id="contador-resultados">{{ cuentos|length }}</strong>
-        </p>
-
-        <div id="sin-resultados" class="sin-resultados">
-
-            <div class="icono-busqueda">🔍</div>
-
-            <h3>No se encontraron cuentos</h3>
-
-            <p>Prueba con otro título, autor o categoría.</p>
-
-        </div>
-
-    </div>
-
-    <div class="grid-cuentos">
-
-        {% for cuento in cuentos %}
-
-        <div
-            class="cuento"
-            data-categoria="{{ cuento.categoria }}"
-            data-titulo="{{ cuento.titulo|lower }}"
-            data-autor="{{ cuento.autor.username|lower }}"
-        >
-
-            {% if cuento.portada %}
-                <img src="{{ cuento.portada.url }}" alt="{{ cuento.titulo }}">
-            {% else %}
-                <img src="{% static 'img/portada-default.jpg' %}" alt="Portada predeterminada">
-            {% endif %}
-
-            <div class="contenido-cuento">
-
-                <span class="categoria">
-                    {{ cuento.categoria }}
-                </span>
-
-                <h3>{{ cuento.titulo }}</h3>
-
-                <p class="autor">
-                    <strong>Autor:</strong>
-                    {{ cuento.autor.first_name|default:cuento.autor.username }}
-                    {{ cuento.autor.last_name }}
-                </p>
-
-                {% if cuento.descripcion %}
-                    <p class="descripcion">
-                        {{ cuento.descripcion|truncatewords:18 }}
-                    </p>
-                {% endif %}
-
-                <p class="extracto">
-                    {{ cuento.contenido|truncatewords:20 }}
-                </p>
-
-                <small>
-                    📅 {{ cuento.fecha_publicacion|date:"d/m/Y H:i" }}
-                </small>
-
-                <div class="estadisticas">
-                    <span>✨ Nueva publicación</span>
-                </div>
-
-                <a href="{% url 'detalle_cuento' cuento.id %}" class="leer-btn">
-                    📖 Leer más
-                </a>
-
-            </div>
-
-        </div>
-
-        {% empty %}
-
-        <div class="cuento vacio">
-
-            <h3>📚 Todavía no hay cuentos publicados</h3>
-
-            <p>
-                Sé el primero en compartir una historia con la comunidad.
-            </p>
 
             {% if user.is_authenticated %}
-                <a href="{% url 'publicar_cuento' %}" class="leer-btn">
-                    ✍️ Publicar ahora
+
+                <!-- PUBLICAR -->
+
+                <a href="{% url 'publicar_cuento' %}">
+                    Publicar cuento
                 </a>
+
+
+                <!-- PERFIL -->
+
+                <a href="{% url 'perfil' %}">
+                    Mi perfil
+                </a>
+
+
+                <!-- CERRAR SESIÓN -->
+
+                <form
+                    action="{% url 'logout' %}"
+                    method="post"
+                    class="nav-logout-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn-nav"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <!-- INICIAR SESIÓN -->
+
+                <a href="{% url 'login' %}">
+                    Iniciar sesión
+                </a>
+
+
+                <!-- REGISTRARSE -->
+
+                <a
+                    href="{% url 'registro' %}"
+                    class="btn-nav"
+                >
+                    Registrarse
+                </a>
+
             {% endif %}
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         INICIO
+         ================================================== -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+
+            <h1>
+                Descubre historias que inspiran
+            </h1>
+
+
+            <p>
+                Lee cuentos de diferentes géneros o comparte tus propias historias con toda la comunidad.
+            </p>
+
+
+            <!-- BUSCADOR -->
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    placeholder="Buscar por título, autor o categoría..."
+                >
+
+            </div>
+
+
+            <!-- ==================================================
+                 TARJETAS DEL INICIO
+                 ================================================== -->
+
+            <div class="hero-tags">
+
+
+                <!-- TARJETA 1 -->
+
+                <div class="hero-tag">
+
+                    <img
+                        src="{% static 'img/categorias/inicio-1-1.png' %}"
+                        alt="Escribe y cuenta"
+                    >
+
+                    <div class="hero-tag-overlay">
+
+                        <h4>
+                            Escribe y cuenta
+                        </h4>
+
+                        <p>
+                            Tu historia también puede inspirar.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TARJETA 2 -->
+
+                <div class="hero-tag">
+
+                    <img
+                        src="{% static 'img/categorias/inicio-1-2.png' %}"
+                        alt="Los cuentos nos unen"
+                    >
+
+                    <div class="hero-tag-overlay">
+
+                        <h4>
+                            Los cuentos nos unen
+                        </h4>
+
+                        <p>
+                            Diferentes voces, una misma comunidad.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TARJETA 3 -->
+
+                <div class="hero-tag">
+
+                    <img
+                        src="{% static 'img/categorias/inicio-1-3.png' %}"
+                        alt="Cuenta lo que otros callan"
+                    >
+
+                    <div class="hero-tag-overlay">
+
+                        <h4>
+                            Cuenta lo que otros callan
+                        </h4>
+
+                        <p>
+                            Historias que dan voz a nuevas realidades.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TARJETA 4 -->
+
+                <div class="hero-tag">
+
+                    <img
+                        src="{% static 'img/categorias/inicio-1-4.png' %}"
+                        alt="Lee, comparte y forma parte"
+                    >
+
+                    <div class="hero-tag-overlay">
+
+                        <h4>
+                            Lee, comparte y forma parte
+                        </h4>
+
+                        <p>
+                            Una comunidad de lectores y escritores.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ICONO DEL LIBRO -->
+
+            <div class="hero-book">
+
+                <i class="fa-solid fa-book-open"></i>
+
+            </div>
+
 
         </div>
 
-        {% endfor %}
+    </section>
 
-    </div>
 
-</section>
 
-<!-- ================= FOOTER ================= -->
-<footer>
+    <!-- ==================================================
+         SEPARADOR DEL HERO
+         ================================================== -->
 
-    <p><strong>📚 Biblioteca Compartida</strong></p>
+    <div class="hero-divider"></div>
 
-    <p>
-        Comparte historias, descubre nuevos autores y disfruta de una comunidad de lectores.
-    </p>
 
-    <p>
-        © 2026 · Proyecto desarrollado con Django.
-    </p>
 
-</footer>
+    <!-- ==================================================
+         PIE DE PÁGINA
+         ================================================== -->
 
-<!-- ================= JAVASCRIPT ================= -->
-<script>
+    <footer>
 
-const botones=document.querySelectorAll(".categoria-btn");
-const cuentos=document.querySelectorAll(".cuento");
-const buscador=document.getElementById("buscador");
-const contador=document.getElementById("contador-resultados");
-const sinResultados=document.getElementById("sin-resultados");
+        <p>
+            <strong>
+                📚 Biblioteca Compartida
+            </strong>
+        </p>
 
-let categoriaActual="Todas";
 
-function filtrar(){
+        <p>
+            Comparte historias, descubre nuevos autores y disfruta de una comunidad de lectores.
+        </p>
 
-    const texto=buscador.value.toLowerCase().trim();
 
-    let visibles=0;
+        <p>
+            © 2026 · Proyecto desarrollado con Django.
+        </p>
 
-    cuentos.forEach(cuento=>{
+    </footer>
 
-        const titulo=cuento.dataset.titulo||"";
-        const autor=cuento.dataset.autor||"";
-        const categoria=(cuento.dataset.categoria||"").toLowerCase();
 
-        const coincideTexto=
-            titulo.includes(texto) ||
-            autor.includes(texto) ||
-            categoria.includes(texto);
 
-        const coincideCategoria=
-            categoriaActual==="Todas" ||
-            cuento.dataset.categoria===categoriaActual;
+    <!-- ==================================================
+         JAVASCRIPT
+         ================================================== -->
 
-        if(coincideTexto && coincideCategoria){
+    <script
+        src="{% static 'js/inicio.js' %}"
+        defer
+    ></script>
 
-            cuento.style.display="block";
-            visibles++;
-
-        }else{
-
-            cuento.style.display="none";
-
-        }
-
-    });
-
-    contador.textContent=visibles;
-    sinResultados.style.display=visibles===0?"block":"none";
-
-}
-
-botones.forEach(boton=>{
-
-    boton.addEventListener("click",()=>{
-
-        categoriaActual=boton.dataset.categoria;
-
-        botones.forEach(b=>b.classList.remove("activa"));
-        boton.classList.add("activa");
-
-        filtrar();
-
-    });
-
-});
-
-buscador.addEventListener("input",filtrar);
-
-filtrar();
-
-</script>
 
 </body>
+
 </html>

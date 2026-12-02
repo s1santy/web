@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Compartida - Iniciar sesión</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <!-- PANEL IZQUIERDO -->
+    <div class="left-panel">
+
+        <div class="brand">
+
+            <div class="brand-icon"></div>
+
+            <h1>
+                Biblioteca
+                <span>Compartida</span>
+            </h1>
+
+            <p class="subtitulo">
+                Historias que unen personas
+            </p>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon azul">📖</div>
+
+            <div>
+
+                <h3>Lee</h3>
+
+                <p>Explora cuentos de todos los géneros.</p>
+
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon dorado">✏️</div>
+
+            <div>
+
+                <h3>Comparte</h3>
+
+                <p>Publica tus propias historias.</p>
+
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon azul">👥</div>
+
+            <div>
+
+                <h3>Conecta</h3>
+
+                <p>Únete a una comunidad apasionada por la lectura.</p>
+
+            </div>
+
+        </div>
+
+        <div class="frase">
+            “Un buen cuento siempre encuentra un nuevo lector”
+        </div>
+
+        <div class="linea"></div>
+
+    </div>
+
+    <!-- PANEL DERECHO -->
+    <div class="login-container">
+
+        <div class="logo">
+
+            <div class="logo-circle">👤</div>
+
+            <h2>Iniciar sesión</h2>
+
+            <p>Bienvenido de nuevo a la comunidad</p>
+
+        </div>
+
+        <form method="POST" class="login-form">
+
+            {% csrf_token %}
+
+            <!-- Usuario -->
+
+            <div class="input-group">
+
+                <span class="icon-left">👤</span>
+
+                {{ form.username }}
+
+            </div>
+
+            <!-- Contraseña -->
+
+            <div class="input-group password-box">
+
+                <span class="icon-left">🔒</span>
+
+                {{ form.password }}
+
+                <button
+                    type="button"
+                    class="password-eye"
+                    id="togglePassword"
+                    aria-label="Mostrar contraseña">
+
+                    👁️
+
+                </button>
+
+            </div>
+
+            <!-- Opciones -->
+
+            <div class="login-options">
+
+                <label class="remember">
+
+                    <input type="checkbox">
+
+                    Recordarme
+
+                </label>
+
+                <a href="{% url 'password_reset' %}" class="forgot">
+
+                    ¿Olvidaste tu contraseña?
+
+                </a>
+
+            </div>
+
+            <!-- Botón principal -->
+
+            <button type="submit" class="btn-login">
+
+                ➜ Entrar
+
+            </button>
+
+        </form>
+
+        <div class="divider"></div>
+
+        <div class="register-box">
+
+            <p>
+                ¿No tienes una cuenta?
+                <a href="{% url 'registro' %}">Regístrate</a>
+            </p>
+
+            <a href="{% url 'inicio' %}" class="btn-volver">
+
+                Volver al inicio
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const passwordField=document.getElementById("id_password");
+
+const toggle=document.getElementById("togglePassword");
+
+if(passwordField&&toggle){
+
+    toggle.addEventListener("click",function(){
+
+        if(passwordField.type==="password"){
+
+            passwordField.type="text";
+
+            this.textContent="🙈";
+
+        }else{
+
+            passwordField.type="password";
+
+            this.textContent="👁️";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

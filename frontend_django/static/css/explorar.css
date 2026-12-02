@@ -1,0 +1,1080 @@
+/* =========================================================
+   EXPLORAR - BIBLIOTECA COMPARTIDA
+   Estilos exclusivos de explorar.html
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #03102d;
+    color: white;
+    overflow-x: hidden;
+    padding-top: 90px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+*::-webkit-scrollbar {
+    width: 10px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: #d4af37;
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 52px;
+
+    background: rgba(6, 15, 38, 0.88);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255, 212, 59, 0.12);
+
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.nav-logout-form {
+    display: inline;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #f8f5f0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: #d4af37;
+
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.btn-nav {
+    background: #d4af37;
+    color: #111827;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-nav:hover {
+    background: #c59a22;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SECCIÓN ÚLTIMOS CUENTOS
+   ========================================================= */
+
+#ultimos-cuentos {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 70px 40px 60px;
+
+    background:
+        linear-gradient(
+            rgba(3, 16, 45, 0.18),
+            rgba(3, 16, 45, 0.18)
+        ),
+        url("/static/img/categorias/explorar.png")
+        center center / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.encabezado-destacados {
+    width: 100%;
+    max-width: 900px;
+
+    margin: -25px auto 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.encabezado-destacados h2 {
+    font-size: 64px;
+
+    font-weight: 900;
+
+    line-height: 1.08;
+
+    margin-bottom: 12px;
+
+    color: #ffffff;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   CONTADOR DE CUENTOS
+   ========================================================= */
+
+.contador-cuentos {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 170px;
+    height: 58px;
+
+    margin: 8px auto;
+
+    padding: 4px 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #13294b,
+            #0b1f3a
+        );
+
+    border: 1px solid rgba(255, 212, 59, 0.25);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.25),
+        0 0 8px rgba(255, 212, 59, 0.10);
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+
+/* Contenedor interno */
+
+.contador-info {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+
+/* Número */
+
+.numero-cuentos {
+    display: block;
+
+    flex: 0 0 auto;
+
+    font-size: 34px;
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    color: #ffd43b;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* Texto */
+
+.texto-cuentos {
+    display: block;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    color: #ffffff;
+
+    letter-spacing: 0.3px;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    text-align: center;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+/* =========================================================
+   RESULTADOS
+   ========================================================= */
+
+.resultados {
+    margin: 20px 0;
+}
+
+.sin-resultados {
+    display: none;
+
+    text-align: center;
+
+    padding: 30px;
+
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+
+    border-radius: 18px;
+
+    background: #1e293b;
+
+    margin: 20px auto;
+
+    max-width: 500px;
+}
+
+.sin-resultados .icono-busqueda {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.sin-resultados h3 {
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+.sin-resultados p {
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   GRID DE CUENTOS
+   ========================================================= */
+
+.grid-cuentos {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 1400px;
+
+    margin: -40px auto 0;
+
+    align-items: stretch;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   TARJETA DE CUENTO
+   ========================================================= */
+
+.cuento {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #16305d,
+            #0f2345
+        );
+
+    border: 1px solid rgba(94, 163, 255, 0.25);
+
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 260px;
+
+    height: 460px;
+
+    margin: auto;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 10px 24px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
+
+    animation: aparecer 0.6s ease;
+}
+
+.cuento:hover {
+    transform: translateY(-8px) scale(1.02);
+
+    border-color: #d4af37;
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(212, 175, 55, 0.35);
+}
+
+
+/* =========================================================
+   IMAGEN DEL CUENTO
+   ========================================================= */
+
+.imagen-cuento {
+    width: 100%;
+
+    height: 145px;
+    min-height: 145px;
+
+    overflow: hidden;
+
+    border-radius: 22px 22px 0 0;
+}
+
+.imagen-cuento img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    transition: transform 0.45s ease;
+}
+
+.cuento:hover .imagen-cuento img {
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   CONTENIDO DEL CUENTO
+   ========================================================= */
+
+.contenido-cuento {
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    padding: 20px;
+
+    gap: 14px;
+}
+
+
+/* =========================================================
+   BLOQUES FIJOS
+   ========================================================= */
+
+.bloque-categoria {
+    height: 46px;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.bloque-titulo {
+    height: 70px;
+}
+
+.bloque-titulo h3 {
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    line-clamp: 2;
+
+    overflow: hidden;
+}
+
+.bloque-autor {
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+}
+
+
+/* =========================================================
+   META DEL CUENTO
+   ========================================================= */
+
+.meta-cuento {
+    margin-top: auto;
+
+    padding-top: 16px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.fecha-cuento {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 8px;
+
+    color: #cbd5e1;
+}
+
+
+/* =========================================================
+   CATEGORÍAS DE CUENTOS
+   ========================================================= */
+
+.categoria-cuento {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    border-radius: 999px;
+
+    color: #ffffff;
+
+    font-weight: 700;
+
+    font-size: 15px;
+
+    width: max-content;
+
+    margin-bottom: 16px;
+}
+
+
+/* =========================================================
+   TERROR
+   ========================================================= */
+
+.categoria-terror {
+    background:
+        linear-gradient(
+            135deg,
+            #ff3b3b,
+            #b30000
+        );
+}
+
+
+/* =========================================================
+   FANTASÍA
+   ========================================================= */
+
+.categoria-fantasia {
+    background:
+        linear-gradient(
+            135deg,
+            #7b5cff,
+            #4b2bd6
+        );
+}
+
+
+/* =========================================================
+   ROMANCE
+   ========================================================= */
+
+.categoria-romance {
+    background:
+        linear-gradient(
+            135deg,
+            #ff5ca8,
+            #d62b73
+        );
+}
+
+
+/* =========================================================
+   CIENCIA FICCIÓN
+   ========================================================= */
+
+.categoria-ciencia {
+    background:
+        linear-gradient(
+            135deg,
+            #1db6ff,
+            #0b5cff
+        );
+}
+
+
+/* =========================================================
+   MISTERIO
+   ========================================================= */
+
+.categoria-misterio {
+    background:
+        linear-gradient(
+            135deg,
+            #64748b,
+            #374151
+        );
+}
+
+
+/* =========================================================
+   INFANTIL
+   ========================================================= */
+
+.categoria-infantil {
+    background:
+        linear-gradient(
+            135deg,
+            #ffb347,
+            #ff8c00
+        );
+}
+
+
+/* =========================================================
+   TÍTULO DEL CUENTO
+   ========================================================= */
+
+.cuento h3 {
+    color: #e6a15a;
+
+    font-size: clamp(
+        0.85rem,
+        1vw,
+        1rem
+    );
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-transform: uppercase;
+
+    word-break: break-word;
+
+    margin: 8px 0 10px;
+
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+
+    -webkit-line-clamp: 3;
+
+    line-clamp: 3;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   AUTOR
+   ========================================================= */
+
+.autor {
+    color: #a9a3f5;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN
+   ========================================================= */
+
+.descripcion {
+    color: #d8e3ff;
+
+    font-size: 0.95rem;
+
+    line-height: 1.45;
+
+    margin: 10px 0 14px;
+
+    display: -webkit-box;
+
+    -webkit-box-orient: vertical;
+
+    -webkit-line-clamp: 2;
+
+    line-clamp: 2;
+
+    overflow: hidden;
+
+    height: 46px;
+}
+
+
+/* =========================================================
+   EXTRACTO
+   ========================================================= */
+
+.extracto {
+    display: none;
+}
+
+
+/* =========================================================
+   ESTADÍSTICAS
+   ========================================================= */
+
+.estadisticas {
+    margin-bottom: 8px;
+
+    font-size: 0.92rem;
+}
+
+
+/* =========================================================
+   BOTÓN LEER
+   ========================================================= */
+
+.leer-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 140px;
+    height: 42px;
+
+    margin-top: auto;
+
+    align-self: center;
+
+    text-decoration: none;
+
+    font-size: 19px;
+
+    font-weight: 800;
+
+    color: #ffffff;
+
+    border-radius: 999px;
+
+    border: 1.5px solid #3b82f6;
+
+    background:
+        linear-gradient(
+            180deg,
+            #3b82f6,
+            #2356d8
+        );
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+    transition: all 0.30s ease;
+}
+
+.leer-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+
+    background:
+        linear-gradient(
+            180deg,
+            #f7d34b,
+            #b8860b
+        );
+
+    color: #fffef8;
+
+    border-color: #ffe27a;
+
+    box-shadow:
+        0 0 26px rgba(255, 212, 59, 0.75),
+        0 14px 28px rgba(0, 0, 0, 0.40);
+}
+
+.leer-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+
+/* =========================================================
+   ESTADO VACÍO
+   ========================================================= */
+
+.vacio {
+    text-align: center;
+
+    padding: 50px;
+
+    background: #1e293b;
+
+    border-radius: 18px;
+
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+}
+
+.vacio h3 {
+    color: #d4af37;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    background: #111827;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    color: #94a3b8;
+
+    margin-top: 60px;
+}
+
+footer strong {
+    color: white;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+
+/* =========================================================
+   ANIMACIÓN
+   ========================================================= */
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    #ultimos-cuentos {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .grid-cuentos {
+        grid-template-columns:
+            repeat(2, minmax(230px, 1fr));
+
+        gap: 22px;
+    }
+
+    .cuento {
+        max-width: 320px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - CELULAR
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    #ultimos-cuentos {
+        padding: 60px 20px 50px;
+    }
+
+    .encabezado-destacados {
+        margin: -15px auto 18px;
+    }
+
+    .encabezado-destacados h2 {
+        font-size: 2.2rem;
+    }
+
+    .contador-cuentos {
+        width: 170px;
+        height: 58px;
+    }
+
+    .numero-cuentos {
+        font-size: 34px;
+    }
+
+    .texto-cuentos {
+        font-size: 9px;
+    }
+
+    .grid-cuentos {
+        grid-template-columns: 1fr;
+
+        gap: 22px;
+
+        margin-top: 15px;
+    }
+
+    .cuento {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+
+/* =========================================================
+   CELULAR PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding-top: 100px;
+    }
+
+    .navbar {
+        padding: 14px 15px;
+    }
+
+    nav {
+        gap: 10px;
+
+        font-size: 14px;
+    }
+
+    .btn-nav {
+        padding: 8px 13px;
+    }
+
+    #ultimos-cuentos {
+        padding: 55px 15px 50px;
+    }
+
+    .encabezado-destacados {
+        margin: -10px auto 18px;
+    }
+
+    .encabezado-destacados h2 {
+        font-size: 2rem;
+    }
+
+    .contador-cuentos {
+        width: 165px;
+        height: 56px;
+    }
+
+    .numero-cuentos {
+        font-size: 32px;
+    }
+
+    .texto-cuentos {
+        font-size: 8.5px;
+    }
+
+    .cuento {
+        width: 100%;
+        max-width: 100%;
+        height: 460px;
+    }
+
+    .cuento h3 {
+        font-size: 1.1rem;
+    }
+
+    .autor {
+        font-size: 0.9rem;
+    }
+
+    .descripcion {
+        font-size: 0.9rem;
+    }
+}
+
+
+/* =========================================================
+   MUY PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .contador-cuentos {
+        width: 165px;
+        height: 56px;
+    }
+
+    .contador-info {
+        gap: 4px;
+    }
+
+    .numero-cuentos {
+        font-size: 30px;
+    }
+
+    .texto-cuentos {
+        font-size: 8px;
+    }
+
+    .encabezado-destacados h2 {
+        font-size: 1.8rem;
+    }
+
+    .grid-cuentos {
+        grid-template-columns: 1fr;
+    }
+}

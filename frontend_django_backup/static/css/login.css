@@ -1,0 +1,374 @@
+/* =========================================
+   BIBLIOTECA COMPARTIDA - LOGIN
+   Compatible con login.html actual
+========================================= */
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 25% 8%, rgba(255,255,255,.08) 0 12%, transparent 13%),
+        linear-gradient(135deg,#02133b 12%,#004aad 65%,#23b4ff 100%);
+    overflow-x:hidden;
+}
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+
+.login-page{
+    display:grid;
+    grid-template-columns:1fr 540px;
+    align-items:center;
+    min-height:100vh;
+    padding:40px 70px;
+    gap:50px;
+}
+
+/* ---------- PANEL IZQUIERDO ---------- */
+
+.left-panel{
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    max-width:430px;
+}
+
+.brand-icon{
+    font-size:70px;
+    margin-bottom:18px;
+}
+
+.left-panel h1{
+    font-size:64px;
+    line-height:1;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.left-panel h1 span{
+    display:block;
+    color:#FFD43B;
+}
+
+.subtitulo{
+    font-size:23px;
+    color:#d8e7ff;
+    margin-bottom:50px;
+}
+
+/* ---------- BENEFICIOS ---------- */
+
+.feature{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    margin-bottom:35px;
+}
+
+.feature-icon{
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    flex-shrink:0;
+}
+
+.feature-icon.azul{
+    background:#0F57D5;
+}
+
+.feature-icon.dorado{
+    background:#8B6E10;
+}
+
+.feature h3{
+    font-size:20px;
+    margin-bottom:6px;
+}
+
+.feature p{
+    color:#d5e2ff;
+    line-height:1.5;
+}
+
+/* ---------- FRASE ---------- */
+
+.frase{
+    margin-top:35px;
+    color:#dce7ff;
+    font-style:italic;
+    font-size:22px;
+}
+
+.linea{
+    width:85px;
+    height:5px;
+    background:#FFD43B;
+    border-radius:10px;
+    margin-top:16px;
+}
+
+/* ---------- PANEL DERECHO ---------- */
+
+.login-container{
+    width:100%;
+}
+
+.login-container{
+    width:100%;
+    max-width:500px;             /* antes ocupaba más espacio */
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    border-radius:28px;
+    padding:36px;                /* antes 42px */
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+    transform: translateX(-60px);
+}
+
+/* ---------- CABECERA ---------- */
+
+.logo{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.logo-circle{
+    width:105px;
+    height:105px;
+    margin:auto;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,.35);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:48px;
+    color:white;
+}
+
+.logo h2{
+    color:white;
+    font-size:50px;
+    margin:18px 0 8px;
+}
+
+.logo p{
+    color:#dbe8ff;
+}
+
+/* ---------- FORMULARIO ---------- */
+
+.login-form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+/* ---------- INPUTS ---------- */
+
+.input-group{
+    position:relative;
+}
+
+.input-group input{
+    width:100%;
+    height:58px;
+    padding:0 58px;
+    border:none;
+    border-radius:14px;
+    background:#dfe7f2;
+    font-size:17px;
+    outline:none;
+    transition:.25s;
+}
+
+.input-group input:focus{
+    box-shadow:0 0 0 3px rgba(107,184,255,.45);
+}
+
+.icon-left{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:22px;
+}
+
+/* ---------- OJO ---------- */
+
+.password-eye{
+    position:absolute;
+    right:8px;
+    top:50%;
+    transform:translateY(-50%);
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,.55);
+    cursor:pointer;
+    font-size:22px;
+    transition:.25s;
+}
+
+.password-eye:hover{
+    background:white;
+    transform:translateY(-50%) scale(1.05);
+}
+
+/* ---------- OPCIONES ---------- */
+
+.login-options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:-2px;
+    font-size:15px;
+}
+
+.remember{
+    color:white;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.remember input{
+    accent-color:#FFD43B;
+}
+
+.forgot{
+    color:white;
+    text-decoration:none;
+}
+
+.forgot:hover{
+    text-decoration:underline;
+}
+
+/* ---------- BOTÓN ---------- */
+
+.btn-login{
+    width:100%;
+    height:62px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(90deg,#F7C600,#FFD84D);
+    color:#111;
+    font-size:24px;
+    font-weight:800;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-login:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 30px rgba(247,198,0,.45);
+}
+
+/* ---------- SEPARADOR ---------- */
+
+.divider{
+    height:1px;
+    background:rgba(255,255,255,.25);
+    margin:32px 0;
+}
+
+/* ---------- REGISTRO ---------- */
+
+.register-box{
+    text-align:center;
+    color:white;
+    font-size:17px;
+}
+
+.register-box p{
+    margin-bottom:18px;
+}
+
+.register-box p a{
+    color:#FFD43B;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.register-box p a:hover{
+    text-decoration:underline;
+}
+
+/* ---------- VOLVER ---------- */
+
+.btn-volver{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    color:#d6e2ff;
+    text-decoration:none;
+    font-size:15px;
+    transition:.25s;
+}
+
+.btn-volver:hover{
+    color:white;
+    transform:translateX(-4px);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:1000px){
+
+    .login-page{
+
+        grid-template-columns:1fr;
+        padding:25px;
+
+    }
+
+    .left-panel{
+
+        display:none;
+
+    }
+
+    .login-container{
+
+        max-width:520px;
+        margin:auto;
+
+    }
+
+    .logo h2{
+
+        font-size:40px;
+
+    }
+
+}
+
+
+/* ===== RECUPERAR CONTRASEÑA ===== */
+
+.campo input[type="email"]{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    padding:18px 10px;
+    font-size:18px;
+    color:#111827;
+}
+
+.campo input[type="email"]::placeholder{
+    color:#6b7280;
+}

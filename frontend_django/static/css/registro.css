@@ -1,0 +1,84 @@
+/* =========================================
+   Biblioteca Compartida
+   Módulo: Usuarios
+   Archivo: static/css/registro.css
+   Exclusivo para registro.html
+========================================= */
+
+/* ---------- Fondo ---------- */
+
+body{
+    background: linear-gradient(135deg,#eef2f7,#dfe9f3);
+    min-height:100vh;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.registro-card{
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+/* ---------- Encabezado ---------- */
+
+.registro-header{
+    background:linear-gradient(135deg,#0d6efd,#198754);
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+
+.registro-header h1{
+    font-size:2rem;
+    margin-bottom:5px;
+}
+
+/* ---------- Formulario ---------- */
+
+.form-control{
+    border-radius:10px;
+    padding:12px;
+}
+
+.btn-registro{
+    border-radius:10px;
+    padding:12px;
+    font-weight:600;
+}
+
+/* ---------- Texto de ayuda ---------- */
+
+.helptext{
+    display:block;
+    font-size:.85rem;
+    color:#6c757d;
+    margin-top:5px;
+}
+
+.helptext ul{
+    padding-left:18px;
+    margin-top:6px;
+}
+
+.helptext li{
+    margin-bottom:4px;
+}
+
+/* ---------- Errores ---------- */
+
+.errorlist{
+    list-style:none;
+    padding:0;
+    margin-bottom:8px;
+    color:#dc3545;
+    font-size:.9rem;
+}
+
+/* ---------- Botón volver ---------- */
+
+.btn-volver{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+}

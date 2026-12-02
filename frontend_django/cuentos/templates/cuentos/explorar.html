@@ -1,0 +1,391 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Biblioteca Compartida: explora los últimos cuentos publicados.">
+
+    <meta name="theme-color" content="#081A36">
+
+    <title>Explorar | Biblioteca Compartida</title>
+
+    <link rel="stylesheet" href="{% static 'css/explorar.css' %}">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         BARRA DE NAVEGACIÓN
+         ================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            📚 Biblioteca Compartida
+        </div>
+
+
+        <nav aria-label="Navegación principal">
+
+            <!-- INICIO -->
+
+            <a href="{% url 'inicio' %}">
+                Inicio
+            </a>
+
+
+            <!-- CATEGORÍAS -->
+
+            <a href="{% url 'categorias' %}">
+                Categorías
+            </a>
+
+
+            <!-- EXPLORAR -->
+
+            <a href="{% url 'explorar' %}" class="nav-link">
+                Explorar
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+                <!-- PUBLICAR -->
+
+                <a href="{% url 'publicar_cuento' %}">
+                    Publicar cuento
+                </a>
+
+
+                <!-- PERFIL -->
+
+                <a href="{% url 'perfil' %}">
+                    Mi perfil
+                </a>
+
+
+                <!-- CERRAR SESIÓN -->
+
+                <form
+                    action="{% url 'logout' %}"
+                    method="post"
+                    class="nav-logout-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn-nav"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <!-- INICIAR SESIÓN -->
+
+                <a href="{% url 'login' %}">
+                    Iniciar sesión
+                </a>
+
+
+                <!-- REGISTRARSE -->
+
+                <a
+                    href="{% url 'registro' %}"
+                    class="btn-nav"
+                >
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==================================================
+         ÚLTIMOS CUENTOS
+         ================================================== -->
+
+    <section
+        id="ultimos-cuentos"
+        class="destacados"
+    >
+
+        <div class="encabezado-destacados">
+
+
+            <h2>
+                Últimos cuentos publicados
+            </h2>
+
+
+            <div class="contador-cuentos">
+
+                <div class="contador-info">
+
+                    <span class="numero-cuentos">
+                        {{ cuentos|length }}
+                    </span>
+
+                    <span class="texto-cuentos">
+                        CUENTOS DISPONIBLES
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="resultados">
+
+                <div
+                    id="sin-resultados"
+                    class="sin-resultados"
+                >
+
+                    <div class="icono-busqueda">
+                        🔍
+                    </div>
+
+                    <h3>
+                        No se encontraron cuentos
+                    </h3>
+
+                    <p>
+                        Prueba con otro título, autor o categoría.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             GRID DE CUENTOS
+             ================================================== -->
+
+        <div class="grid-cuentos">
+
+
+            {% for cuento in cuentos %}
+
+
+                <div
+                    class="cuento"
+                    data-categoria="{{ cuento.categoria }}"
+                    data-titulo="{{ cuento.titulo|lower }}"
+                    data-autor="{{ cuento.autor.username|lower }}"
+                >
+
+
+                    <!-- PORTADA -->
+
+                    <div class="imagen-cuento">
+
+                        {% if cuento.portada %}
+
+                            <img
+                                src="{{ cuento.portada.url }}"
+                                alt="Portada del cuento {{ cuento.titulo }}"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <img
+                                src="{% static 'img/portada-default.jpg' %}"
+                                alt="Portada predeterminada"
+                                loading="lazy"
+                            >
+
+                        {% endif %}
+
+                    </div>
+
+
+
+                    <!-- INFORMACIÓN -->
+
+                    <div class="contenido-cuento">
+
+
+                        <!-- CATEGORÍA -->
+
+                        <div class="bloque-categoria">
+
+                            <span
+                                class="categoria-cuento
+                                {% if cuento.categoria == 'Terror' %}
+                                    categoria-terror
+                                {% elif cuento.categoria == 'Infantil' %}
+                                    categoria-infantil
+                                {% elif cuento.categoria == 'Romance' %}
+                                    categoria-romance
+                                {% elif cuento.categoria == 'Fantasía' %}
+                                    categoria-fantasia
+                                {% elif cuento.categoria == 'Misterio' %}
+                                    categoria-misterio
+                                {% elif cuento.categoria == 'Ciencia ficción' %}
+                                    categoria-ciencia
+                                {% endif %}"
+                            >
+
+                                {{ cuento.categoria }}
+
+                            </span>
+
+                        </div>
+
+
+
+                        <!-- TÍTULO -->
+
+                        <div class="bloque-titulo">
+
+                            <h3>
+                                {{ cuento.titulo }}
+                            </h3>
+
+                        </div>
+
+
+
+                        <!-- AUTOR -->
+
+                        <div class="bloque-autor">
+
+                            <p class="autor">
+
+                                <strong>
+                                    Autor:
+                                </strong>
+
+                                {{ cuento.autor.first_name|default:cuento.autor.username }}
+
+                                {{ cuento.autor.last_name }}
+
+                            </p>
+
+                        </div>
+
+
+
+                        <!-- FECHA Y BOTÓN -->
+
+                        <div class="meta-cuento">
+
+                            <small class="fecha-cuento">
+
+                                📅
+                                {{ cuento.fecha_publicacion|date:"d/m/Y H:i" }}
+
+                            </small>
+
+
+                            <a
+                                href="{% url 'detalle_cuento' cuento.id %}"
+                                class="leer-btn"
+                            >
+                                📖 Leer
+                            </a>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            {% empty %}
+
+
+                <div class="cuento vacio">
+
+                    <h3>
+                        📚 Todavía no hay cuentos publicados
+                    </h3>
+
+                    <p>
+                        Sé el primero en compartir una historia con la comunidad.
+                    </p>
+
+
+                    {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'publicar_cuento' %}"
+                            class="leer-btn"
+                        >
+                            ✍️ Publicar ahora
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         PIE DE PÁGINA
+         ================================================== -->
+
+    <footer>
+
+        <p>
+            <strong>
+                📚 Biblioteca Compartida
+            </strong>
+        </p>
+
+        <p>
+            Comparte historias, descubre nuevos autores y disfruta de una comunidad de lectores.
+        </p>
+
+        <p>
+            © 2026 · Proyecto desarrollado con Django.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script
+        src="{% static 'js/inicio.js' %}"
+        defer
+    ></script>
+
+
+</body>
+
+</html>

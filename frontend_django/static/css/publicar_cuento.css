@@ -1,0 +1,462 @@
+/* ============================================================
+   Publicar cuento — Biblioteca Compartida
+   ============================================================ */
+
+:root{
+    --azul-fondo:#071322;
+    --azul-panel:rgba(8,22,42,.72);
+    --azul-borde:rgba(0,140,255,.28);
+    --azul-input:#152846;
+    --texto-claro:#eef2f8;
+    --texto-tenue:#a9b8cf;
+    --dorado:#f2b544;
+    --dorado-claro:#f8d98f;
+    --icono-portada:#b8860b;
+    --icono-titulo:#2f7ff0;
+    --icono-descripcion:#35c96d;
+    --icono-categoria:#8a5cf6;
+    --icono-contenido:#ff5b5b;
+}
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* ================= BODY ================= */
+
+body{
+    min-height:100vh;
+    font-family:"Georgia","Times New Roman",serif;
+    color:var(--texto-claro);
+
+    background-color:var(--azul-fondo);
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(4,10,20,.12),
+            rgba(4,10,20,.42)
+        ),
+        url("../img/categorias/biblioteca-fondo.jpg.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* ================= CONTENEDOR ================= */
+
+.contenedor{
+    max-width:640px;
+    margin:0 auto;
+    padding:42px 18px 60px;
+    position:relative;
+    z-index:2;
+}
+/* ================= ENCABEZADO ================= */
+
+.encabezado{
+    text-align:center;
+    margin-bottom:36px;
+}
+
+.encabezado h1{
+    font-family:"Playfair Display","Georgia",serif;
+    font-size:3.2rem;
+    font-weight:700;
+    color:#fff;
+    line-height:1.1;
+    text-shadow:0 0 28px rgba(242,181,68,.35);
+}
+
+.encabezado::after{
+    content:"";
+    display:block;
+    width:74px;
+    height:3px;
+    margin:16px auto 0;
+    border-radius:999px;
+    background:#f2b544;
+}
+
+.encabezado h1::first-line{
+    color:var(--dorado);
+}
+
+.encabezado p{
+    margin-top:10px;
+    color:var(--texto-tenue);
+    font-size:1.05rem;
+    font-style:italic;
+}
+
+/* ================= TARJETA ================= */
+
+.libro{
+    background:rgba(5,20,42,.52);
+    border:1px solid rgba(0,170,255,.45);
+    border-radius:24px;
+    padding:28px;
+    backdrop-filter:blur(16px);
+    box-shadow:
+        0 30px 60px rgba(0,0,0,.55),
+        0 0 22px rgba(0,170,255,.18);
+}
+
+/* ================= PORTADA ================= */
+
+.portada-box{
+    border:2px dashed rgba(0,170,255,.65);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:26px;
+
+    display:grid;
+    grid-template-columns:1.4fr .9fr;
+    gap:18px;
+    align-items:center;
+
+    background:rgba(0,25,45,.15);
+}
+.portada-box h3{
+    grid-column:1 / -1;
+    color:#f2b544;
+    font-size:1.3rem;
+}
+
+.portada-box h3{
+    width:100%;
+    color:var(--dorado);
+    font-size:1.3rem;
+    font-family:"Playfair Display","Georgia",serif;
+}
+
+.portada-box h3::before{
+    content:"🖼";
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+
+    width:34px;
+    height:34px;
+
+    margin-right:10px;
+
+    border-radius:10px;
+
+    background:var(--icono-portada);
+}
+
+/* Botón seleccionar archivo */
+
+.portada-box input[type="file"]{
+    color:var(--texto-tenue);
+    font-size:.95rem;
+}
+
+.portada-box input[type="file"]::file-selector-button{
+    background:linear-gradient(90deg,#28a4ff,#1266ff);
+    color:white;
+
+    border:none;
+    padding:14px 26px;
+
+    border-radius:999px;
+    font-weight:700;
+
+    cursor:pointer;
+    margin-right:12px;
+
+    transition:.25s;
+
+    box-shadow:0 8px 20px rgba(40,164,255,.30);
+}
+
+.portada-box input[type="file"]::file-selector-button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:0 12px 26px rgba(40,164,255,.40);
+}
+
+/* Vista previa */
+
+.preview{
+    width:140px;
+    height:170px;
+
+    object-fit:cover;
+
+    border-radius:14px;
+    border:2px solid rgba(0,170,255,.65);
+
+    box-shadow:
+        0 0 18px rgba(0,170,255,.35);
+
+    justify-self:center;
+
+    display:none;
+}
+
+.preview[src]:not([src=""]){
+    display:block;
+}
+
+/* ================= CAMPOS ================= */
+
+.campos{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.campo label{
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    font-family:"Playfair Display","Georgia",serif;
+    font-size:1.28rem;
+    font-weight:700;
+}
+
+.campo label::before{
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    flex-shrink:0;
+
+    box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+
+/* ---------- Título ---------- */
+
+.campo:nth-of-type(1) label{
+    color:var(--icono-titulo);
+}
+
+.campo:nth-of-type(1) label::before{
+    content:"T";
+    background:linear-gradient(135deg,#3a8dff,#1266ff);
+}
+
+/* ---------- Descripción ---------- */
+
+.campo:nth-of-type(2) label{
+    color:var(--icono-descripcion);
+}
+
+.campo:nth-of-type(2) label::before{
+    content:"📄";
+    background:linear-gradient(135deg,#35c96d,#1f9448);
+}
+
+/* ---------- Categoría ---------- */
+
+.campo:nth-of-type(3) label{
+    color:var(--icono-categoria);
+}
+
+.campo:nth-of-type(3) label::before{
+    content:"🏷";
+    background:linear-gradient(135deg,#8a5cf6,#5b28d6);
+}
+
+/* ---------- Contenido ---------- */
+
+.campo:nth-of-type(4) label{
+    color:var(--icono-contenido);
+}
+
+.campo:nth-of-type(4) label::before{
+    content:"📖";
+    background:linear-gradient(135deg,#ff5b5b,#c92525);
+}
+
+/* ================= INPUTS ================= */
+
+.campo input:not([type="file"]),
+.campo textarea,
+.campo select{
+    width:100%;
+    padding:16px 18px;
+    border-radius:18px;
+    border:1px solid rgba(120,160,220,.20);
+    background:var(--azul-input);
+    color:var(--texto-claro);
+    font-size:1rem;
+    font-family:inherit;
+    transition:.25s;
+}
+
+.campo textarea{
+    resize:vertical;
+    min-height:180px;
+    line-height:1.6;
+}
+
+.campo select{
+    appearance:none;
+
+    background-image:
+        linear-gradient(45deg,transparent 50%,white 50%),
+        linear-gradient(135deg,white 50%,transparent 50%);
+
+    background-position:
+        calc(100% - 20px) center,
+        calc(100% - 15px) center;
+
+    background-size:6px 6px;
+    background-repeat:no-repeat;
+
+    cursor:pointer;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder{
+    color:#8ea2c5;
+}
+
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus{
+    outline:none;
+
+    border-color:var(--dorado);
+
+    box-shadow:0 0 0 3px rgba(242,181,68,.18);
+}
+
+/* ================= CONTADOR ================= */
+
+#contador{
+    text-align:right;
+    margin-top:-10px;
+    color:var(--texto-tenue);
+    font-size:.9rem;
+}
+
+/* ================= BOTÓN ================= */
+
+.btn-publicar{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+
+    width:100%;
+
+    margin-top:36px;
+    padding:18px 24px;
+
+    border:none;
+    border-radius:999px;
+
+    cursor:pointer;
+
+    font-family:"Playfair Display","Georgia",serif;
+    font-size:1.18rem;
+    font-weight:700;
+
+    color:#071322;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--dorado-claro),
+            var(--dorado) 42%,
+            var(--icono-titulo)
+        );
+
+    box-shadow:
+        0 14px 34px rgba(47,127,240,.28),
+        inset 0 1px 0 rgba(255,255,255,.35);
+
+    transition:.25s;
+}
+
+.btn-publicar:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 20px 42px rgba(47,127,240,.40),
+        0 0 20px rgba(242,181,68,.22);
+}
+
+.btn-publicar:active{
+    transform:translateY(-1px);
+}
+
+/* ================= VOLVER ================= */
+
+.volver{
+    display:block;
+    text-align:center;
+    margin-top:22px;
+
+    color:#6fa8ff;
+
+    text-decoration:none;
+    font-size:.95rem;
+
+    font-family:Arial,sans-serif;
+}
+
+.volver:hover{
+    text-decoration:underline;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:560px){
+
+    .contenedor{
+        padding:36px 16px 60px;
+    }
+
+    .encabezado h1{
+        font-size:2rem;
+    }
+
+    .libro{
+        padding:22px;
+    }
+
+    .portada-box{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .preview{
+        width:150px;
+        height:150px;
+        align-self:center;
+    }
+
+    .campo label{
+        font-size:1.1rem;
+    }
+
+    .btn-publicar{
+        font-size:1rem;
+        padding:16px;
+    }
+}

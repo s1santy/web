@@ -1,0 +1,319 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Biblioteca Compartida: explora cuentos por categorías.">
+
+    <meta name="theme-color" content="#081A36">
+
+    <title>Categorías | Biblioteca Compartida</title>
+
+    <link rel="stylesheet" href="{% static 'css/categorias.css' %}">
+
+</head>
+
+
+<body>
+
+    <!-- ==================================================
+         BARRA DE NAVEGACIÓN
+         ================================================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            📚 Biblioteca Compartida
+        </div>
+
+
+        <nav aria-label="Navegación principal">
+
+            <!-- INICIO -->
+
+            <a href="{% url 'inicio' %}">
+                Inicio
+            </a>
+
+
+            <!-- CATEGORÍAS -->
+
+            <a href="{% url 'categorias' %}">
+                Categorías
+            </a>
+
+
+            <!-- EXPLORAR -->
+
+            <a href="{% url 'explorar' %}">
+                Explorar
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+                <!-- PUBLICAR -->
+
+                <a href="{% url 'publicar_cuento' %}">
+                    Publicar cuento
+                </a>
+
+
+                <!-- PERFIL -->
+
+                <a href="{% url 'perfil' %}">
+                    Mi perfil
+                </a>
+
+
+                <!-- CERRAR SESIÓN -->
+
+                <form
+                    action="{% url 'logout' %}"
+                    method="post"
+                    class="nav-logout-form"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="btn-nav"
+                    >
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <!-- INICIAR SESIÓN -->
+
+                <a href="{% url 'login' %}">
+                    Iniciar sesión
+                </a>
+
+
+                <!-- REGISTRARSE -->
+
+                <a
+                    href="{% url 'registro' %}"
+                    class="btn-nav"
+                >
+                    Registrarse
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================================
+         PÁGINA DE CATEGORÍAS
+         ================================================== -->
+
+    <section class="categorias" id="categorias">
+
+        <div class="categorias-contenedor">
+
+
+            <div class="categorias-header">
+
+                <h2>
+                    Explora por categorías
+                </h2>
+
+                <p>
+                    Encuentra historias según el género que más te guste.
+                </p>
+
+            </div>
+
+
+            <div class="categorias-local">
+
+
+                <!-- TODAS -->
+
+                <a
+                    href="{% url 'explorar' %}"
+                    class="categoria-btn activa"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/todo.png' %}"
+                        alt="Todas las categorías"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Todos
+                    </div>
+
+                </a>
+
+
+                <!-- TERROR -->
+
+                <a
+                    href="{% url 'explorar' %}?categoria=Terror"
+                    class="categoria-btn"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/terror.png' %}"
+                        alt="Terror"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Terror
+                    </div>
+
+                </a>
+
+
+                <!-- FANTASÍA -->
+
+                <a
+                    href="{% url 'explorar' %}?categoria=Fantasía"
+                    class="categoria-btn"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/fantasia.png' %}"
+                        alt="Fantasía"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Fantasía
+                    </div>
+
+                </a>
+
+
+                <!-- ROMANCE -->
+
+                <a
+                    href="{% url 'explorar' %}?categoria=Romance"
+                    class="categoria-btn"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/romance.png' %}"
+                        alt="Romance"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Romance
+                    </div>
+
+                </a>
+
+
+                <!-- CIENCIA FICCIÓN -->
+
+                <a
+                    href="{% url 'explorar' %}?categoria=Ciencia%20ficción"
+                    class="categoria-btn"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/ciencia ficcion.png' %}"
+                        alt="Ciencia ficción"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Ciencia ficción
+                    </div>
+
+                </a>
+
+
+                <!-- MISTERIO -->
+
+                <a
+                    href="{% url 'explorar' %}?categoria=Misterio"
+                    class="categoria-btn"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/misterio.png' %}"
+                        alt="Misterio"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Misterio
+                    </div>
+
+                </a>
+
+
+                <!-- INFANTIL -->
+
+                <a
+                    href="{% url 'explorar' %}?categoria=Infantil"
+                    class="categoria-btn"
+                >
+
+                    <img
+                        src="{% static 'img/categorias/infantil.png' %}"
+                        alt="Infantil"
+                        loading="lazy"
+                    >
+
+                    <div class="categoria-nombre">
+                        Infantil
+                    </div>
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==================================================
+         PIE DE PÁGINA
+         ================================================== -->
+
+    <footer>
+
+        <p>
+            <strong>
+                📚 Biblioteca Compartida
+            </strong>
+        </p>
+
+        <p>
+            Comparte historias, descubre nuevos autores y disfruta
+            de una comunidad de lectores.
+        </p>
+
+        <p>
+            © 2026 · Proyecto desarrollado con Django.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

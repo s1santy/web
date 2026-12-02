@@ -1,0 +1,130 @@
+/* ===== Fondo ===== */
+
+body{
+    background: linear-gradient(135deg,#020617,#0b1d4d,#2563eb);
+    min-height:100vh;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ===== Navbar ===== */
+
+.navbar{
+    background:rgba(6,15,35,.92)!important;
+    backdrop-filter:blur(12px);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.navbar-brand{
+    font-size:1.6rem;
+    font-weight:bold;
+}
+
+/* ===== Tarjeta ===== */
+
+.perfil-card{
+    background:rgba(15,23,42,.82);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:26px;
+    backdrop-filter:blur(14px);
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+/* ===== Avatar ===== */
+
+.avatar{
+    width:120px;
+    height:120px;
+    margin:auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#facc15,#eab308);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+    color:#0f172a;
+    border:5px solid rgba(255,255,255,.15);
+    box-shadow:0 10px 30px rgba(250,204,21,.35);
+}
+
+/* ===== Nombre ===== */
+
+.nombre{
+    font-size:2.2rem;
+    font-weight:bold;
+    margin-top:20px;
+}
+
+.subtitulo{
+    color:#cbd5e1;
+}
+
+/* ===== Tarjetas de estadísticas ===== */
+
+.dato{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;
+    padding:20px;
+    transition:.3s;
+}
+
+.dato:hover{
+    transform:translateY(-5px);
+    border-color:#facc15;
+}
+
+.dato h3{
+    color:#facc15;
+    font-weight:bold;
+}
+
+/* ===== Botón ===== */
+
+.btn-dorado{
+    background:#facc15;
+    color:#0f172a;
+    font-weight:bold;
+    border:none;
+    border-radius:14px;
+    padding:14px 28px;
+}
+
+.btn-dorado:hover{
+    background:#eab308;
+    transform:translateY(-2px);
+}
+
+/* ===== Mis cuentos ===== */
+
+.seccion{
+    margin-top:50px;
+}
+
+.titulo-seccion{
+    font-size:1.8rem;
+    font-weight:bold;
+}
+
+.sin-cuentos{
+    background:rgba(255,255,255,.04);
+    border:1px dashed rgba(255,255,255,.18);
+    border-radius:18px;
+    padding:35px;
+    text-align:center;
+    color:#cbd5e1;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width:768px){
+
+    .nombre{
+        font-size:1.8rem;
+    }
+
+    .perfil-card{
+        padding:30px!important;
+    }
+
+}

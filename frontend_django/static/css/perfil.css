@@ -1,130 +1,277 @@
-/* ===== Fondo ===== */
+/* =========================================
+   PERFIL - Biblioteca Compartida
+   Estilos exclusivos de perfil.html
+========================================= */
 
-body{
-    background: linear-gradient(135deg,#020617,#0b1d4d,#2563eb);
-    min-height:100vh;
-    color:white;
-    font-family:Arial, Helvetica, sans-serif;
+/* ===== Fondo ===== */
+body {
+    background: linear-gradient(135deg, #020617, #0b1d4d, #2563eb);
+    min-height: 100vh;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* ===== Navbar ===== */
-
-.navbar{
-    background:rgba(6,15,35,.92)!important;
-    backdrop-filter:blur(12px);
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
+.navbar {
+    background: rgba(6, 15, 35, .92) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
 }
 
-.navbar-brand{
-    font-size:1.6rem;
-    font-weight:bold;
+.navbar-brand {
+    font-size: 1.6rem;
+    font-weight: bold;
 }
 
-/* ===== Tarjeta ===== */
+/* ===== Tarjeta principal ===== */
+.perfil-card {
+    background: rgba(15, 23, 42, .82);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 26px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+    overflow: hidden;
+    position: relative;
+}
 
-.perfil-card{
-    background:rgba(15,23,42,.82);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:26px;
-    backdrop-filter:blur(14px);
-    box-shadow:0 20px 60px rgba(0,0,0,.45);
+/* ===== Encabezado ===== */
+.perfil-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 /* ===== Avatar ===== */
+.avatar {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #facc15, #eab308);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 5px solid rgba(255, 255, 255, .15);
+    box-shadow: 0 10px 30px rgba(250, 204, 21, .35);
+}
 
-.avatar{
-    width:120px;
-    height:120px;
-    margin:auto;
-    border-radius:50%;
-    background:linear-gradient(135deg,#facc15,#eab308);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:55px;
-    color:#0f172a;
-    border:5px solid rgba(255,255,255,.15);
-    box-shadow:0 10px 30px rgba(250,204,21,.35);
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.preview-oculta {
+    display: none;
+}
+
+#avatarEmoji {
+    font-size: 55px;
+    color: #0f172a;
 }
 
 /* ===== Nombre ===== */
-
-.nombre{
-    font-size:2.2rem;
-    font-weight:bold;
-    margin-top:20px;
+.nombre {
+    margin-top: 18px;
+    font-size: 2.2rem;
+    font-weight: bold;
 }
 
-.subtitulo{
-    color:#cbd5e1;
+.subtitulo {
+    color: #cbd5e1;
 }
 
-/* ===== Tarjetas de estadísticas ===== */
-
-.dato{
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.08);
-    border-radius:18px;
-    padding:20px;
-    transition:.3s;
+/* ===== Formulario de foto ===== */
+.foto-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 24px auto 0;
+    width: 100%;
+    max-width: 340px;
 }
 
-.dato:hover{
-    transform:translateY(-5px);
-    border-color:#facc15;
+.foto-form input[type="file"] {
+    display: none;
 }
 
-.dato h3{
-    color:#facc15;
-    font-weight:bold;
+.btn-foto {
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: .3s ease;
 }
 
-/* ===== Botón ===== */
-
-.btn-dorado{
-    background:#facc15;
-    color:#0f172a;
-    font-weight:bold;
-    border:none;
-    border-radius:14px;
-    padding:14px 28px;
+.btn-foto:hover {
+    background: #1d4ed8;
 }
 
-.btn-dorado:hover{
-    background:#eab308;
-    transform:translateY(-2px);
+.archivo-texto {
+    color: #cbd5e1;
+    font-size: .95rem;
+    text-align: center;
 }
 
-/* ===== Mis cuentos ===== */
-
-.seccion{
-    margin-top:50px;
+.btn-guardar-foto {
+    background: #facc15;
+    color: #0f172a;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s ease;
 }
 
-.titulo-seccion{
-    font-size:1.8rem;
-    font-weight:bold;
+.btn-guardar-foto:hover {
+    background: #eab308;
 }
 
-.sin-cuentos{
-    background:rgba(255,255,255,.04);
-    border:1px dashed rgba(255,255,255,.18);
-    border-radius:18px;
-    padding:35px;
-    text-align:center;
-    color:#cbd5e1;
+/* ===== Estadísticas ===== */
+.dato {
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 18px;
+    padding: 20px;
+    transition: .3s ease;
+}
+
+.dato:hover {
+    transform: translateY(-5px);
+    border-color: #facc15;
+}
+
+.dato h3 {
+    color: #facc15;
+    font-weight: bold;
+}
+
+/* ===== Botón principal ===== */
+.btn-dorado {
+    background: #facc15;
+    color: #0f172a;
+    font-weight: bold;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    transition: .3s ease;
+}
+
+.btn-dorado:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+}
+
+/* ===== Sección de cuentos ===== */
+.seccion {
+    margin-top: 50px;
+}
+
+.titulo-seccion {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ===== Estado vacío ===== */
+.sin-cuentos {
+    background: rgba(255, 255, 255, .04);
+    border: 1px dashed rgba(255, 255, 255, .18);
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    color: #cbd5e1;
+}
+
+/* ===== Grid de cuentos ===== */
+.mis-cuentos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* ===== Tarjeta del cuento ===== */
+.cuento-card {
+    background: rgba(15, 23, 42, .85);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+.cuento-card:hover {
+    transform: translateY(-6px);
+    border-color: #facc15;
+}
+
+.cuento-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.cuento-body {
+    padding: 20px;
+}
+
+.badge-categoria {
+    background: #2563eb;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: .8rem;
+}
+
+/* ===== Acciones ===== */
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.acciones a {
+    flex: 1;
 }
 
 /* ===== Responsive ===== */
-
-@media (max-width:768px){
-
-    .nombre{
-        font-size:1.8rem;
+@media (max-width: 768px) {
+    .perfil-card {
+        padding: 30px 20px !important;
     }
 
-    .perfil-card{
-        padding:30px!important;
+    .nombre {
+        font-size: 1.8rem;
     }
 
+    .avatar {
+        width: 120px;
+        height: 120px;
+    }
+
+    #avatarEmoji {
+        font-size: 48px;
+    }
+
+    .btn-foto,
+    .btn-guardar-foto {
+        width: 100%;
+        text-align: center;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .acciones a {
+        width: 100%;
+    }
 }

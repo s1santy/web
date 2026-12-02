@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar cuento</title>
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:linear-gradient(135deg,#081a36,#1f46b3);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            padding:20px;
+        }
+
+        .card{
+            width:100%;
+            max-width:520px;
+            background:#0b1f3a;
+            border:1px solid rgba(255,255,255,.08);
+            border-radius:28px;
+            padding:40px;
+            text-align:center;
+            box-shadow:0 25px 60px rgba(0,0,0,.35);
+        }
+
+        .icono{
+            font-size:70px;
+            margin-bottom:20px;
+        }
+
+        h1{
+            font-size:2rem;
+            margin-bottom:15px;
+        }
+
+        .titulo{
+            color:#ffd21f;
+            margin:18px 0;
+            font-size:1.2rem;
+            font-weight:bold;
+        }
+
+        p{
+            color:#d7dce8;
+            line-height:1.6;
+        }
+
+        .acciones{
+            display:flex;
+            gap:15px;
+            margin-top:35px;
+        }
+
+        .btn{
+            flex:1;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            text-decoration:none;
+            text-align:center;
+            transition:.25s;
+        }
+
+        .btn-cancelar{
+            background:#274472;
+            color:white;
+        }
+
+        .btn-cancelar:hover{
+            background:#33588f;
+        }
+
+        .btn-eliminar{
+            background:#dc3545;
+            color:white;
+        }
+
+        .btn-eliminar:hover{
+            background:#bb2331;
+            transform:translateY(-2px);
+        }
+
+        @media(max-width:600px){
+            .acciones{
+                flex-direction:column;
+            }
+
+            .card{
+                padding:30px 22px;
+            }
+
+            h1{
+                font-size:1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="icono">🗑️</div>
+
+    <h1>Eliminar cuento</h1>
+
+    <p>Esta acción no se puede deshacer.</p>
+
+    <div class="titulo">
+        "{{ cuento.titulo }}"
+    </div>
+
+    <p>
+        Si eliminas este cuento desaparecerá de tu perfil y de la biblioteca.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="acciones">
+
+            <a href="{% url 'perfil' %}" class="btn btn-cancelar">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-eliminar">
+                Eliminar definitivamente
+            </button>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>

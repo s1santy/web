@@ -1,0 +1,611 @@
+/* =========================================================
+   CATEGORÍAS - BIBLIOTECA COMPARTIDA
+   Estilos exclusivos de categorias.html
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #03102d;
+    color: white;
+    overflow-x: hidden;
+    padding-top: 90px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d4af37;
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 52px;
+
+    background: rgba(6, 15, 38, 0.88);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255, 212, 59, 0.12);
+
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.nav-logout-form {
+    display: inline;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #f8f5f0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+nav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -5px;
+
+    width: 0;
+    height: 2px;
+
+    background: #d4af37;
+
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.btn-nav {
+    background: #d4af37;
+
+    color: #111827;
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-nav:hover {
+    background: #c59a22;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SECCIÓN CATEGORÍAS
+   ========================================================= */
+
+.categorias {
+    min-height: calc(100vh - 90px);
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    margin: 0 auto;
+
+    padding: 70px 20px 80px;
+
+    text-align: center;
+
+    /* Fondo de la página de categorías */
+    background:
+    linear-gradient(
+        rgba(3, 16, 45, 0.08),
+        rgba(3, 16, 45, 0.08)
+    ),
+    url("/static/img/categorias/categoria.png")
+    center center / cover no-repeat;
+
+    background-attachment: fixed;
+}
+
+.categorias-contenedor {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.categorias-header {
+    margin-bottom: 45px;
+    width: 100%;
+}
+
+.categorias-header {
+    position: relative;
+    z-index: 2;
+}
+
+.categorias-header::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1100px;
+    height: 190px;
+
+    background: rgba(3, 16, 45, 0.38);
+
+    border-radius: 30px;
+
+    filter: blur(8px);
+
+    z-index: -1;
+}
+.categorias-header h2 {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #ffffff;
+    text-align: center;
+    margin: 0 0 18px 0;
+
+    text-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(0, 0, 0, 0.65);
+
+    position: relative;
+    z-index: 10;
+}
+
+
+
+.categorias-header p {
+    max-width: 750px;
+    margin: 0 auto 45px auto;
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+
+    text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.9),
+        0 0 12px rgba(0, 0, 0, 0.7);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================================================
+   GRID DE CATEGORÍAS
+   ========================================================= */
+
+.categorias-local {
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(170px, 1fr));
+
+    gap: 22px;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
+
+.categoria-btn {
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    background: #132a4a;
+
+    border: 2px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition: 0.35s;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   IMPORTANTE:
+   SI LAS TARJETAS ESTÁN DENTRO DE <a>,
+   QUITAMOS EL MORADO Y EL SUBRAYADO
+   ========================================================= */
+
+.categorias-local a,
+.categorias-local a:link,
+.categorias-local a:visited,
+.categorias-local a:hover,
+.categorias-local a:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   NOMBRE DE LAS CATEGORÍAS
+   ========================================================= */
+
+.categoria-nombre {
+    padding: 18px 12px;
+
+    text-align: center;
+
+    font-weight: 800;
+
+    font-size: 20px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    pointer-events: none;
+
+    transition: color 0.3s ease;
+}
+
+
+/* =========================================================
+   ASEGURAR QUE NUNCA APAREZCA EL MORADO
+   ========================================================= */
+
+.categoria-btn a,
+.categoria-btn a:link,
+.categoria-btn a:visited,
+.categoria-btn a:hover,
+.categoria-btn a:active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   IMÁGENES
+   ========================================================= */
+
+.categoria-btn img {
+    width: 100%;
+
+    height: 180px;
+
+    object-fit: cover;
+
+    display: block;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   HOVER DE TARJETA
+   ========================================================= */
+
+.categoria-btn:hover {
+    transform: translateY(-8px) scale(1.03);
+
+    border-color: #4ba3ff;
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.35),
+        0 0 22px rgba(75, 163, 255, 0.45);
+}
+
+
+/* =========================================================
+   HOVER DEL TEXTO
+   ========================================================= */
+
+.categoria-btn:hover .categoria-nombre {
+    color: #d4af37;
+}
+
+
+/* =========================================================
+   CATEGORÍA ACTIVA
+   ========================================================= */
+
+.categoria-btn.activa {
+    border-color: #ffd43b;
+
+    box-shadow:
+        0 0 28px rgba(255, 212, 59, 0.55),
+        0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   TEXTO DE CATEGORÍA ACTIVA
+   ========================================================= */
+
+.categoria-btn.activa .categoria-nombre {
+    color: #ffd43b;
+
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   EVITAR MORADO DESPUÉS DE HACER CLIC
+   ========================================================= */
+
+.categoria-btn:visited,
+.categoria-btn:focus,
+.categoria-btn:active {
+    color: inherit;
+}
+
+.categoria-btn:focus .categoria-nombre,
+.categoria-btn:active .categoria-nombre {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    background: #111827;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    color: #94a3b8;
+
+    margin-top: 0;
+}
+
+footer strong {
+    color: white;
+}
+
+footer p {
+    margin: 8px 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET GRANDE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .categorias-local {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding: 20px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    #categorias {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .categorias-local {
+        grid-template-columns: repeat(4, 1fr);
+
+        gap: 18px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - CELULAR
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    #categorias {
+        padding: 60px 20px;
+    }
+
+    .categorias-header h2 {
+        font-size: 42px;
+    }
+
+    .categorias-header p {
+        font-size: 1rem;
+    }
+
+    .categorias-local {
+        grid-template-columns: repeat(2, 1fr);
+
+        gap: 15px;
+    }
+
+    .categoria-btn img {
+        height: 120px;
+    }
+
+    .categoria-nombre {
+        font-size: 14px;
+
+        padding: 14px 8px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - CELULAR PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding-top: 100px;
+    }
+
+    .navbar {
+        padding: 14px 15px;
+    }
+
+    nav {
+        gap: 10px;
+
+        font-size: 14px;
+    }
+
+    .btn-nav {
+        padding: 8px 13px;
+    }
+
+    .categorias-header h2 {
+        font-size: 34px;
+    }
+
+    .categorias-local {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .categoria-btn img {
+        height: 105px;
+    }
+
+    .categoria-nombre {
+        font-size: 13px;
+
+        padding: 12px 5px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MUY PEQUEÑO
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    .categorias-local {
+        grid-template-columns: 1fr;
+    }
+
+}

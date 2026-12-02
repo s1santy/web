@@ -1,77 +1,98 @@
 {% load static %}
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar cuento</title>
+    <title>Editar cuento | Biblioteca Compartida</title>
 
-    <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+    <link rel="stylesheet" href="{% static 'css/editar_cuento.css' %}">
 </head>
+
 <body>
 
-<header class="navbar">
+    <header class="navbar">
+        <div class="logo">
+            📚 Biblioteca Compartida
+        </div>
 
-    <div class="logo">
-        📚 Biblioteca Compartida
-    </div>
+        <nav>
+            <a href="{% url 'perfil' %}">Mi perfil</a>
+            <a href="{% url 'inicio' %}">Inicio</a>
+        </nav>
+    </header>
 
-    <nav>
+    <section class="hero">
+        <h1>✏️ Editar cuento</h1>
+        <p>Actualiza la información de tu historia.</p>
+    </section>
 
-        <a href="{% url 'perfil' %}">Mi perfil</a>
+    <section class="destacados">
 
-        <a href="{% url 'inicio' %}">Inicio</a>
+        <div class="cuento formulario-card">
 
-    </nav>
+            <div class="contenido-cuento">
 
-</header>
+                <form method="post" enctype="multipart/form-data">
 
-<section class="hero">
+                    {% csrf_token %}
 
-    <h1>✏️ Editar cuento</h1>
+                    {% if formulario.errors %}
+                    <div class="alerta-error">
+                        Corrige los campos marcados antes de guardar.
+                    </div>
+                    {% endif %}
 
-    <p>Actualiza la información de tu historia.</p>
+                    {% if cuento.portada %}
+                    <div class="imagen-centro">
+                        <h3>Portada actual</h3>
 
-</section>
+                        <img src="{{ cuento.portada.url }}"
+                             alt="Portada del cuento {{ cuento.titulo }}"
+                             class="imagen-portada"
+                             loading="lazy">
+                    </div>
+                    {% endif %}
 
-<section class="destacados">
+                    {{ formulario.as_p }}
 
-    <div class="cuento" style="max-width:800px;margin:auto;">
+                    <div id="preview-container" class="preview-container">
+                        <h3>Nueva portada</h3>
 
-        <div class="contenido-cuento">
+                        <img id="preview"
+                             alt="Vista previa de la nueva portada"
+                             loading="lazy">
+                    </div>
 
-            <form method="POST" enctype="multipart/form-data">
+                    <div class="hero-acciones">
 
-                {% csrf_token %}
+                        <button type="submit" class="hero-btn">
+                            💾 Guardar cambios
+                        </button>
 
-                {{ formulario.as_p }}
+                        <a href="{% url 'perfil' %}" class="hero-btn-secundario">
+                            Cancelar
+                        </a>
 
-                <div class="hero-acciones">
+                    </div>
 
-                    <button type="submit" class="hero-btn">
-                        💾 Guardar cambios
-                    </button>
+                </form>
 
-                    <a href="{% url 'perfil' %}" class="hero-btn-secundario">
-                        Cancelar
-                    </a>
-
-                </div>
-
-            </form>
+            </div>
 
         </div>
 
-    </div>
+    </section>
 
-</section>
+    <footer>
+        <p><strong>📚 Biblioteca Compartida</strong></p>
+        <p>Editar tu historia nunca fue tan fácil.</p>
+    </footer>
 
-<footer>
-
-    <p><strong>📚 Biblioteca Compartida</strong></p>
-    <p>Editar tu historia nunca fue tan fácil.</p>
-
-</footer>
+    <script src="{% static 'js/editar.js' %}" defer></script>
 
 </body>
+
 </html>

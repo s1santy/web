@@ -1,10 +1,13 @@
-from django.urls import path
-from django.contrib.auth.views import LogoutView
-from . import views
+# ==========================
+# ARCHIVO INACTIVO (TEMPORAL)
+# ==========================
+#
+# Las rutas activas del módulo de usuarios fueron
+# centralizadas en configuracion/urls.py.
+#
+# Se conserva este archivo para una futura
+# refactorización del proyecto.
 
-urlpatterns = [
-    path("login/", views.login_view, name="login"),
-    path("registro/", views.registro_view, name="registro"),
-    path("recuperar-password/", views.recuperar_password_view, name="recuperar_password"),
-    path("logout/", LogoutView.as_view(next_page="login"), name="logout"),
-]
+from django.urls import path
+
+urlpatterns = []

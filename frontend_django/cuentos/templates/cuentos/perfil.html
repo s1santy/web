@@ -1,123 +1,206 @@
 {% load static %}
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mi Perfil</title>
 
-    <link rel="stylesheet" href="{% static 'css/inicio.css' %}" />
-  </head>
-  <body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Administra tu perfil y tus cuentos publicados en Biblioteca Compartida.">
+    <meta name="theme-color" content="#081A36">
+
+    <title>Mi Perfil | Biblioteca Compartida</title>
+
+    <link rel="stylesheet" href="{% static 'css/inicio.css' %}">
+</head>
+
+<body>
+
     <header class="navbar">
-      <div class="logo">📚 Biblioteca Compartida</div>
 
-      <nav>
-        <a href="{% url 'inicio' %}">Inicio</a>
+        <div class="logo">
+            📚 Biblioteca Compartida
+        </div>
 
-        <a href="{% url 'publicar_cuento' %}"> Publicar cuento </a>
+        <nav aria-label="Navegación principal">
 
-        <form action="{% url 'logout' %}" method="POST" style="display: inline">
-          {% csrf_token %}
-          <button class="btn-nav" type="submit">Cerrar sesión</button>
-        </form>
-      </nav>
+            <a href="{% url 'inicio' %}">
+                Inicio
+            </a>
+
+            <a href="{% url 'publicar_cuento' %}">
+                Publicar cuento
+            </a>
+
+            <form action="{% url 'logout' %}" method="post" class="logout-form">
+
+                {% csrf_token %}
+
+                <button class="btn-nav" type="submit">
+                    Cerrar sesión
+                </button>
+
+            </form>
+
+        </nav>
+
     </header>
 
     <section class="perfil-panel">
-      <div class="avatar">
-        {% if perfil and perfil.foto %}
-        <img
-          src="{{ perfil.foto.url }}"
-          alt="Foto de perfil"
-          class="avatar-img"
-        />
-        {% else %} 👤 {% endif %}
-      </div>
 
-      <h1>Bienvenido, {{ request.user.username }}</h1>
+        <div class="avatar">
 
-      <p>Este es tu espacio para administrar tus historias.</p>
+            {% if perfil and perfil.foto %}
 
-      <div class="hero-acciones">
-        <a href="{% url 'publicar_cuento' %}" class="hero-btn">
-          ✍️ Publicar mi primer cuento
-        </a>
-      </div>
-    </section>
+                <img
+                    src="{{ perfil.foto.url }}"
+                    alt="Foto de perfil de {{ request.user.username }}"
+                    class="avatar-img"
+                    loading="lazy">
 
-    <section class="destacados">
-      <h2>Mis estadísticas</h2>
+            {% else %}
 
-      <div class="grid">
-        <div class="card">
-          <h3>{{ total_cuentos }}</h3>
-          <p>Cuentos publicados</p>
-        </div>
+                👤
 
-        <div class="card">
-          <h3>{{ request.user.date_joined|date:"Y" }}</h3>
-          <p>Miembro desde</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="destacados">
-      <h2>📚 Mis cuentos publicados</h2>
-
-      {% if cuentos %}
-
-      <div class="grid-cuentos">
-        {% for cuento in cuentos %}
-
-        <div class="cuento">
-          {% if cuento.portada %}
-          <img src="{{ cuento.portada.url }}" alt="{{ cuento.titulo }}" />
-          {% else %}
-          <img src="{% static 'img/portada-default.jpg' %}" alt="Portada" />
-          {% endif %}
-
-          <div class="contenido-cuento">
-            <span class="categoria"> {{ cuento.categoria }} </span>
-
-            <h3>{{ cuento.titulo }}</h3>
-
-            {% if cuento.descripcion %}
-            <p class="descripcion">{{ cuento.descripcion|truncatewords:12 }}</p>
             {% endif %}
 
-            <small> 📅 {{ cuento.fecha_publicacion|date:"d/m/Y" }} </small>
-
-            <div class="acciones-cuento">
-              <a href="{% url 'editar_cuento' cuento.id %}" class="hero-btn">
-                ✏️ Editar
-              </a>
-            </div>
-          </div>
         </div>
 
-        {% endfor %}
-      </div>
+        <h1>
+            Bienvenido, {{ request.user.username }}
+        </h1>
 
-      {% else %}
+        <p>
+            Este es tu espacio para administrar tus historias.
+        </p>
 
-      <div class="vacio">
-        <h3>Aún no has publicado cuentos.</h3>
+        <div class="hero-acciones">
 
-        <p>Empieza compartiendo tu primera historia.</p>
+            <a href="{% url 'publicar_cuento' %}" class="hero-btn">
+                ✍️ Publicar mi primer cuento
+            </a>
 
-        <a href="{% url 'publicar_cuento' %}" class="leer-btn">
-          ✍️ Publicar ahora
-        </a>
-      </div>
+        </div>
 
-      {% endif %}
+    </section>
+
+    <section class="destacados">
+
+        <h2>Mis estadísticas</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>{{ total_cuentos }}</h3>
+                <p>Cuentos publicados</p>
+            </div>
+
+            <div class="card">
+                <h3>{{ request.user.date_joined|date:"Y" }}</h3>
+                <p>Miembro desde</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="destacados">
+
+        <h2>📚 Mis cuentos publicados</h2>
+
+        {% if cuentos %}
+
+            <div class="grid-cuentos">
+
+                {% for cuento in cuentos %}
+
+                    <div class="cuento">
+
+                        {% if cuento.portada %}
+
+                            <img
+                                src="{{ cuento.portada.url }}"
+                                alt="Portada del cuento {{ cuento.titulo }}"
+                                loading="lazy">
+
+                        {% else %}
+
+                            <img
+                                src="{% static 'img/portada-default.jpg' %}"
+                                alt="Portada predeterminada"
+                                loading="lazy">
+
+                        {% endif %}
+
+                        <div class="contenido-cuento">
+
+                            <span class="categoria">
+                                {{ cuento.categoria }}
+                            </span>
+
+                            <h3>{{ cuento.titulo }}</h3>
+
+                            {% if cuento.descripcion %}
+
+                                <p class="descripcion">
+                                    {{ cuento.descripcion|truncatewords:12 }}
+                                </p>
+
+                            {% endif %}
+
+                            <small>
+                                📅 {{ cuento.fecha_publicacion|date:"d/m/Y" }}
+                            </small>
+
+                            <div class="acciones-cuento">
+
+                                <a href="{% url 'editar_cuento' cuento.id %}" class="hero-btn">
+                                    ✏️ Editar
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="vacio">
+
+                <h3>Aún no has publicado cuentos.</h3>
+
+                <p>
+                    Empieza compartiendo tu primera historia.
+                </p>
+
+                <a href="{% url 'publicar_cuento' %}" class="leer-btn">
+                    ✍️ Publicar ahora
+                </a>
+
+            </div>
+
+        {% endif %}
+
     </section>
 
     <footer>
-      <p><strong>📚 Biblioteca Compartida</strong></p>
 
-      <p>Tu espacio para escribir y descubrir historias.</p>
+        <p>
+            <strong>📚 Biblioteca Compartida</strong>
+        </p>
+
+        <p>
+            Tu espacio para escribir y descubrir historias.
+        </p>
+
     </footer>
-  </body>
+
+</body>
+
 </html>
